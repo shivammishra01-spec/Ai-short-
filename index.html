@@ -1,102 +1,13 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Shorts Maker</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#f7f8ff;font-family:Arial,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:20px}.hero{padding:24px 18px;border-radius:20px;background:linear-gradient(135deg,#642bdb,#1479d5);margin:8px 0 18px}
-h1{margin:0 0 8px;font-size:27px}.muted{color:#b9c3d8;font-size:14px;line-height:1.5}
-.card{background:#151d32;border:1px solid #293550;border-radius:16px;padding:17px;margin:14px 0}
-h2{font-size:18px;margin:0 0 12px}input,select,button{width:100%;padding:13px;border-radius:10px;border:1px solid #3b4967;background:#0d1528;color:white;font-size:15px;margin:7px 0}
-button{background:#6c45e8;border:0;font-weight:bold;cursor:pointer}button.secondary{background:#263754}
-.preview{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#050914;margin-top:10px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{font-size:13px;color:#f6cf78;line-height:1.5}.status{font-size:14px;margin-top:10px;white-space:pre-wrap}
-@media(max-width:520px){.wrap{padding:13px}.row{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="hero">
-    <h1>🎬 AI Shorts Maker</h1>
-    <div>लंबे वीडियो से छोटे clips बनाएं</div>
-    <p class="muted">YouTube लिंक का Preview देखें या अपनी वीडियो फ़ाइल अपलोड करके clips बनाएं।</p>
-  </div>
-
-  <section class="card">
-    <h2>1. YouTube URL Preview</h2>
-    <input id="ytUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." />
-    <button onclick="showPreview()">Preview दिखाएं</button>
-    <div id="previewArea"></div>
-    <p class="note">ध्यान दें: यह YouTube का आधिकारिक embedded preview है। केवल वही वीडियो आगे इस्तेमाल करें जिनके उपयोग की आपको अनुमति है। यह Preview अपने-आप वीडियो डाउनलोड नहीं करता।</p>
-  </section>
-
-  <section class="card">
-    <h2>2. वीडियो फ़ाइल से Shorts बनाएं</h2>
-    <input id="video" type="file" accept="video/*" />
-    <div class="row">
-      <div>
-        <label for="duration" class="muted">हर clip की अवधि</label>
-        <select id="duration"><option value="30">30 सेकंड</option><option value="45">45 सेकंड</option><option value="60">60 सेकंड</option></select>
-      </div>
-      <div>
-        <label for="count" class="muted">कितने clips?</label>
-        <select id="count"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>
-      </div>
-    </div>
-    <button onclick="makeShorts()">Shorts बनाएं</button>
-    <div id="status" class="status"></div>
-    <p class="muted">अभी Server वीडियो को चुनी गई अवधि के clips में काटता है। AI highlight detection और auto subtitles अभी उपलब्ध नहीं हैं।</p>
-  </section>
-</div>
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>AI Shorts Maker</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#fff;font-family:Arial}.wrap{max-width:760px;margin:auto;padding:16px}.hero{padding:22px;border-radius:18px;background:linear-gradient(135deg,#642bdb,#1479d5)}.card{background:#151d32;border:1px solid #293550;border-radius:16px;padding:16px;margin:14px 0}input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #3b4967;background:#0d1528;color:white;font-size:15px}button{background:#6c45e8;border:0;font-weight:bold}.muted{color:#bac5d9;font-size:13px;line-height:1.5}.note{color:#f4cf78;font-size:13px}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview{width:100%;aspect-ratio:16/9;border:0;margin-top:10px}.status{white-space:pre-wrap;font-size:14px}</style></head><body><main class="wrap"><header class="hero"><h1>🎬 AI Shorts Maker</h1>लंबे वीडियो से छोटे clips बनाएं</header>
+<section class="card"><h2>YouTube Preview</h2><input id="ytUrl" placeholder="YouTube URL"><button onclick="preview()">Preview दिखाएं</button><div id="pv"></div><p class="note">Preview केवल देखने के लिए है। YouTube watch URL से वीडियो डाउनलोड नहीं होता।</p></section>
+<section class="card"><h2>Direct Video URL से Shorts</h2><input id="directUrl" placeholder="अपनी direct HTTPS MP4 URL डालें"><p class="muted">URL सीधे वीडियो फ़ाइल का होना चाहिए (.mp4 आदि), YouTube watch/share लिंक नहीं। Server वीडियो प्राप्त करेगा; मोबाइल में फ़ाइल डाउनलोड नहीं करनी होगी।</p><button onclick="fromUrl()">URL से Shorts बनाएं</button></section>
+<section class="card"><h2>वीडियो फ़ाइल Upload</h2><input id="video" type="file" accept="video/*"><div class="row"><div>अवधि<select id="duration"><option>30</option><option>45</option><option>60</option></select></div><div>कितने clips<select id="count"><option>1</option><option>2</option><option selected>3</option><option>5</option></select></div></div><button onclick="fromFile()">Upload से Shorts बनाएं</button><p id="status" class="status"></p><p class="muted">अभी clips समय के आधार पर बनते हैं; AI highlights और subtitles अभी शामिल नहीं हैं।</p></section></main>
 <script>
-const API_BASE = "https://ai-short-mfnh.onrender.com";
-function getYouTubeId(value){
-  try{
-    const u=new URL(value);
-    if(u.hostname==="youtu.be") return u.pathname.slice(1).split("/")[0];
-    if(u.hostname.endsWith("youtube.com")){
-      if(u.pathname==="/watch") return u.searchParams.get("v");
-      const parts=u.pathname.split("/").filter(Boolean);
-      if(["shorts","embed","live"].includes(parts[0])) return parts[1];
-    }
-  }catch(e){}
-  return null;
-}
-function showPreview(){
-  const value=document.getElementById("ytUrl").value.trim();
-  const id=getYouTubeId(value);
-  const area=document.getElementById("previewArea");
-  if(!id){area.innerHTML='<p class="note">सही YouTube URL डालें।</p>';return;}
-  const frame=document.createElement("iframe");
-  frame.className="preview";
-  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id);
-  frame.title="YouTube video preview";
-  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  frame.allowFullscreen=true;
-  area.replaceChildren(frame);
-}
-async function makeShorts(){
-  const file=document.getElementById("video").files[0];
-  const status=document.getElementById("status");
-  if(!file){status.textContent="पहले अपनी वीडियो फ़ाइल चुनें। YouTube URL का Preview अभी केवल देखने के लिए है।";return;}
-  const form=new FormData();
-  form.append("video",file);
-  form.append("duration",document.getElementById("duration").value);
-  form.append("count",document.getElementById("count").value);
-  status.textContent="वीडियो Server पर भेजी जा रही है... इसमें थोड़ा समय लग सकता है।";
-  try{
-    const response=await fetch(API_BASE+"/api/split",{method:"POST",body:form});
-    if(!response.ok){const msg=await response.text();throw new Error(msg||"Server error");}
-    const blob=await response.blob();
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");a.href=url;a.download="ai-shorts-clips.zip";
-    document.body.appendChild(a);a.click();a.remove();
-    URL.revokeObjectURL(url);
-    status.textContent="तैयार! ZIP फ़ाइल डाउनलोड हो गई।";
-  }catch(err){status.textContent="Error: "+err.message+"\nServer को चालू होने में थोड़ा समय लग सकता है। फिर कोशिश करें।";}
-}
-</script>
-</body>
-</html>
+const API="https://ai-short-mfnh.onrender.com";
+function getId(v){try{let u=new URL(v);if(u.hostname==="youtu.be")return u.pathname.slice(1);if(u.hostname.endsWith("youtube.com")){if(u.pathname==="/watch")return u.searchParams.get("v");let a=u.pathname.split("/").filter(Boolean);if(["shorts","embed","live"].includes(a[0]))return a[1]}}catch(e){}return null}
+function preview(){let id=getId(ytUrl.value.trim());if(!id){pv.textContent="सही YouTube URL डालें";return}let f=document.createElement("iframe");f.className="preview";f.src="https://www.youtube.com/embed/"+encodeURIComponent(id);f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true;pv.replaceChildren(f)}
+async function save(r){if(!r.ok)throw Error(await r.text());let u=URL.createObjectURL(await r.blob()),a=document.createElement("a");a.href=u;a.download="ai-shorts-clips.zip";a.click();URL.revokeObjectURL(u)}
+async function fromUrl(){let s=document.getElementById("status");if(!directUrl.value.trim()){s.textContent="Direct video URL डालें";return}let f=new FormData();f.append("url",directUrl.value.trim());f.append("duration",duration.value);f.append("count",count.value);s.textContent="Server वीडियो प्रोसेस कर रहा है...";try{await save(await fetch(API+"/api/split-url",{method:"POST",body:f}));s.textContent="ZIP डाउनलोड हो गई"}catch(e){s.textContent="Error: "+e.message}}
+async function fromFile(){let s=document.getElementById("status"),v=document.getElementById("video").files[0];if(!v){s.textContent="पहले वीडियो चुनें";return}let f=new FormData();f.append("video",v);f.append("duration",duration.value);f.append("count",count.value);s.textContent="वीडियो अपलोड हो रही है...";try{await save(await fetch(API+"/api/split",{method:"POST",body:f}));s.textContent="ZIP डाउनलोड हो गई"}catch(e){s.textContent="Error: "+e.message}}
+</script></body></html>
